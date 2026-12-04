@@ -1,23 +1,52 @@
 <!doctype html>
-<html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><title>Segurança do Console | ErikrafT Drop</title>
-<style>
-:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07111f;color:#eef5ff}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top right,#163a5b,#07111f 66%)}
-main{width:min(760px,100%);padding:clamp(24px,5vw,48px);background:#0e1b2c;border:1px solid #29435d;border-radius:24px;box-shadow:0 24px 70px #0008}
-.eyebrow{color:#91c5ec;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:16px 0}h2{font-size:1.1rem;margin:28px 0 8px}
-p,li{color:#c8d6e6;line-height:1.7}.alert{padding:18px;border-left:4px solid #857d6c;background:#857d6c1c;border-radius:8px;color:#fff}
-a{color:#a5d4fb}footer{margin-top:28px}
-</style></head>
-<body><main>
-<p class="eyebrow">Aviso de segurança · Security notice</p>
-<h1>Pare antes de colar código no Console.</h1>
-<p>O Console do navegador é uma ferramenta para desenvolvedores. Golpistas podem pedir que você execute comandos ali, prometendo liberar transferências, recursos especiais, corrigir erros ou validar sua conta.</p>
-<p class="alert"><strong>ErikrafT Drop nunca solicitará que você cole scripts, comandos ou códigos no Console para enviar arquivos, desbloquear recursos ou validar sua conta.</strong></p>
-<h2>Como se proteger</h2>
-<ul><li>Não execute código enviado por desconhecidos, grupos, comentários ou páginas não verificadas.</li><li>Não cole scripts para "corrigir" uma transferência ou liberar funções.</li><li>Se já executou código suspeito, revise sessões e permissões das contas afetadas nos respectivos sites oficiais.</li></ul>
-<h2>English</h2>
-<p>The browser console is a developer tool. Scammers may ask you to paste commands to unlock transfers, enable features, fix errors, or verify an account. ErikrafT Drop will never ask you to paste scripts or commands there. Review affected account sessions and permissions through their official websites if you already ran suspicious code.</p>
-<footer><a href="/">Voltar ao ErikrafT Drop</a></footer>
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#3367d6">
+  <title>Browser Safety | ErikrafT Drop™</title>
+  <link rel="icon" href="/images/favicon-96x96.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/styles-main.css">
+  <style>
+    html,body{display:block!important;width:100%!important;height:auto!important;min-height:100%!important;min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:auto!important}
+    body.selfxss-page{font-family:"Open Sans",system-ui,sans-serif;background:radial-gradient(ellipse at 80% 0%,rgba(51,103,214,.2),transparent 52%),var(--background-color,#0b1220);color:var(--text-color,#edf4ff);line-height:1.7}
+    .drop-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding:10px clamp(16px,5vw,64px);border-bottom:1px solid rgba(120,160,220,.18);background:rgba(7,17,31,.88);backdrop-filter:blur(18px)}
+    .drop-brand{display:flex;align-items:center;gap:10px;color:#eef5ff;text-decoration:none;font:700 1rem "Space Grotesk",sans-serif}.drop-brand img{width:36px;height:36px;object-fit:contain}
+    .drop-back{color:#a5d4fb;text-decoration:none;font-size:.88rem;font-weight:700}
+    .drop-main{width:min(900px,calc(100% - 32px));margin:clamp(48px,8vw,96px) auto}
+    .drop-panel{padding:clamp(24px,5vw,54px);border:1px solid rgba(80,143,217,.24);border-radius:24px;background:linear-gradient(145deg,rgba(18,36,58,.96),rgba(10,24,41,.96));box-shadow:0 24px 70px rgba(0,0,0,.35)}
+    .drop-kicker{color:#91c5ec;font:700 .72rem "Space Grotesk",sans-serif;letter-spacing:.15em;text-transform:uppercase}
+    .drop-panel h1{font:700 clamp(2rem,6vw,3.5rem)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:18px 0}
+    .drop-panel h2{font:700 1.18rem "Space Grotesk",sans-serif;margin:30px 0 8px}
+    .drop-panel p,.drop-panel li{color:#c8d6e6;line-height:1.8}
+    .drop-warning{padding:18px 20px;border-left:4px solid #4285f4;border-radius:12px;background:rgba(66,133,244,.12);color:#fff!important}
+    .drop-foot{display:flex;gap:20px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid rgba(125,170,220,.2)}
+    .drop-panel a{color:#a5d4fb}
+  </style>
+</head>
+<body class="selfxss-page">
+  <header class="drop-topbar"><a class="drop-brand" href="/"><img src="/images/favicon-96x96.png" alt="">ErikrafT Drop™</a><a class="drop-back" href="/">Return to Drop ↗</a></header>
+  <main class="drop-main">
+    <article class="drop-panel">
+      <div class="drop-kicker">Privacy starts with your session · Self-XSS warning</div>
+      <h1>Never paste unknown code into the Console.</h1>
+      <p>The browser Console is a developer tool. Someone may claim that a pasted command will fix a transfer, enable a hidden feature, verify your identity, or make a file transfer faster. This is a common social-engineering technique called Self-XSS.</p>
+      <p class="drop-warning"><strong>ErikrafT Drop will never ask you to paste scripts, commands, or code into the browser Console to send files, unlock features, repair a transfer, or verify your account.</strong></p>
+      <h2>Before you trust a command</h2>
+      <ul>
+        <li>Do not run code sent by strangers, support impostors, chat groups, comments, or unverified pages.</li>
+        <li>Do not paste scripts to fix pairing, bypass a transfer limit, or unlock a supposed premium feature.</li>
+        <li>Never share authentication tokens, passwords, session cookies, or private transfer links.</li>
+        <li>If you already executed suspicious code, review the sessions and connected apps of the accounts involved on their official websites.</li>
+      </ul>
+      <h2>Português</h2>
+      <p>O Console do navegador é uma ferramenta de desenvolvimento. O ErikrafT Drop nunca solicitará que você cole código para enviar arquivos, desbloquear recursos, corrigir uma transferência ou validar sua conta. Não execute scripts de terceiros que você não compreendeu e verificou.</p>
+      <div class="drop-foot"><a href="/">← Voltar ao ErikrafT Drop</a><a href="/terms.html">Terms of Use</a><a href="https://github.com/erikraft/Drop" rel="noopener noreferrer">Open source repository</a></div>
+    </article>
+  </main>
+</body>
+</html>
