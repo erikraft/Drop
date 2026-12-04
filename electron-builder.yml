@@ -1,5 +1,5 @@
 appId: io.github.erikraft.Drop
-productName: ErikrafT Drop™
+productName: ErikrafT Drop
 executableName: erikraft-drop
 artifactName: ${name}-${version}-${os}-${arch}.${ext}
 directories:
@@ -57,7 +57,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: ErikrafT Drop™
+  shortcutName: ErikrafT Drop
   installerIcon: desktop/assets/icon.ico
   uninstallerIcon: desktop/assets/icon.ico
 

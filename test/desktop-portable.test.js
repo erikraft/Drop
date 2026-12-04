@@ -12,8 +12,19 @@ const releaseWorkflow = fs.readFileSync(new URL('../.github/workflows/desktop-re
 test('Windows packaging keeps NSIS and adds a separately named portable x64 target', () => {
   assert.match(builderConfig, /win:\s*\n\s*target:\s*\n\s*- nsis\s*\n\s*- portable/);
   assert.match(builderConfig, /^portable:\s*\n\s*artifactName: .*\$\{arch\}-portable\.\$\{ext\}/m);
-  assert.match(packageJson.scripts['package:windows'], /electron-builder@27\.0\.0-alpha\.9 --win --x64 --publish never/);
+  assert.match(packageJson.scripts['package:windows'], /electron-builder@26\.18\.0 --win --x64 --publish never/);
+  assert.match(packageJson.scripts['package:linux'], /electron-builder@26\.18\.0 --linux deb --x64 --publish never/);
   assert.doesNotMatch(packageJson.scripts['package:windows'], /--win nsis\b/);
+});
+
+test('NSIS metadata stays ASCII while the Debian desktop entry keeps its branded name', () => {
+  assert.equal(packageJson.description, 'File Sharing by ErikrafT Drop');
+  assert.match(builderConfig, /^productName: ErikrafT Drop$/m);
+  assert.match(builderConfig, /^\s*shortcutName: ErikrafT Drop$/m);
+  assert.match(builderConfig, /^\s*Name: ErikrafT Drop™$/m);
+  assert.match(builderConfig, /^\s*packageName: erikraft-drop$/m);
+  assert.match(builderConfig, /^\s*artifactName: erikraft-drop-linux-amd64\.deb$/m);
+  assert.equal(packageJson.repository.url, 'https://github.com/erikraft/Drop.git');
 });
 
 test('electron-builder cache uses runner.temp only in supported step-level contexts', () => {
