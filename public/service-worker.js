@@ -1,4 +1,4 @@
-const cacheVersion = 'v10.1.10';
+const cacheVersion = 'v10.1.10-selfxss1';
 const cacheTitle = `erikraftdrop-cache-${cacheVersion}`;
 
 // Keep this list limited to resources that are part of the current client shell.
@@ -6,6 +6,7 @@ const cacheTitle = `erikraftdrop-cache-${cacheVersion}`;
 const relativePathsToCache = [
     './',
     'index.html',
+    'selfxss.html',
     'manifest.json',
     'ads.html',
     'styles/styles-main.css',
