@@ -4,7 +4,7 @@ console.log('%cO Console do navegador é uma ferramenta de desenvolvimento. Não
 
 console.log('%cErikrafT nunca solicitará que você cole scripts ou comandos aqui.', 'color: #cccccc; font-size: 0.875rem; line-height: 1.6; max-width: 60ch;');
 
-console.log('%cSaiba mais / Learn more: https://tool.erikraft.com/selfxss.html', 'color: #4da3ff; font-size: 0.875rem; text-decoration: underline;');
+console.log('%cSaiba mais / Learn more: https://drop.erikraft.com/selfxss.html', 'color: #4da3ff; font-size: 0.875rem; text-decoration: underline;');
 
 class ErikrafTdrop {
 
