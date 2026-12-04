@@ -1,4 +1,4 @@
-const cacheVersion = 'v10.1.10-selfxss1';
+const cacheVersion = 'v10.1.10-selfxss2';
 const cacheTitle = `erikraftdrop-cache-${cacheVersion}`;
 
 // Keep this list limited to resources that are part of the current client shell.

@@ -51,7 +51,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(publicDir, 'manifest.json'
 assert.equal(packageJson.version, '10.1.10');
 assert.equal(applicationVersion, packageJson.version, 'Index application version must match package.json.');
 assert.equal(manifest.version, packageJson.version, 'Manifest version must match package.json.');
-assert.match(serviceWorker, new RegExp(`const cacheVersion = 'v${packageJson.version.replaceAll('.', '\\.')}-selfxss1'`));
+assert.match(serviceWorker, new RegExp(`const cacheVersion = 'v${packageJson.version.replaceAll('.', '\\.')}-selfxss2'`));
 assert.match(main, /service-worker\.js\?v=\$\{encodeURIComponent\(applicationVersion\)\}/,
     'Service Worker registration must include the published application version.');
 assert.match(serviceWorker, /Promise\.allSettled\(/, 'Service Worker installation must tolerate individual cache failures.');
