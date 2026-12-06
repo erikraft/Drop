@@ -89,4 +89,5 @@ test('PR packaging validation checks both executable variants', () => {
 test('release signing continues to select the NSIS installer, not the portable executable', () => {
   assert.match(releaseWorkflow, /\*-win-x64\.exe/);
   assert.match(releaseWorkflow, /\*-win-x64-portable\.exe/);
+  assert.match(releaseWorkflow, /Generate signed WinSparkle appcast/);
 });
