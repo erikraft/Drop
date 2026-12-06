@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import compatibility from '../desktop/runtime-compatibility.cjs';
+import windowsMetadata from '../scripts/validate-windows-installer-metadata.cjs';
 
 const packageJson = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const builderConfig = fs.readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8');
@@ -14,7 +15,31 @@ test('Windows packaging keeps NSIS and adds a separately named portable x64 targ
   assert.match(builderConfig, /^portable:\s*\n\s*artifactName: .*\$\{arch\}-portable\.\$\{ext\}/m);
   assert.match(packageJson.scripts['package:windows'], /electron-builder@26\.18\.0 --win --x64 --publish never/);
   assert.match(packageJson.scripts['package:linux'], /electron-builder@26\.18\.0 --linux deb --x64 --publish never/);
+  assert.match(packageJson.scripts['package:windows'], /^npm run validate:windows-installer-metadata &&/);
   assert.doesNotMatch(packageJson.scripts['package:windows'], /--win nsis\b/);
+});
+
+test('NSIS metadata is checked before packaging and rejects Unicode corruption sources', () => {
+  assert.deepEqual(
+    windowsMetadata.validateWindowsInstallerMetadata({
+      description: packageJson.description,
+      builderConfig
+    }),
+    {
+      description: 'File Sharing by ErikrafT Drop',
+      productName: 'ErikrafT Drop',
+      shortcutName: 'ErikrafT Drop'
+    }
+  );
+
+  assert.throws(
+    () => windowsMetadata.assertPrintableAscii('PRODUCT_NAME', 'ErikrafT Drop™'),
+    /U\+2122/
+  );
+  assert.throws(
+    () => windowsMetadata.assertPrintableAscii('SHORTCUT_NAME', 'ErikrafT Drop�'),
+    /U\+FFFD/
+  );
 });
 
 test('NSIS metadata stays ASCII while the Debian desktop entry keeps its branded name', () => {
