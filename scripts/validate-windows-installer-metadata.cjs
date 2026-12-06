@@ -2,10 +2,11 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const yaml = require('js-yaml');
 
 function assertPrintableAscii(label, value) {
   if (typeof value !== 'string' || value.length === 0) {
-    throw new TypeError(`${label} must be a non-empty string.`);
+    throw new TypeError(label + ' must be a non-empty string.');
   }
 
   const invalidCharacters = [...new Set(
@@ -22,12 +23,12 @@ function assertPrintableAscii(label, value) {
           .toString(16)
           .toUpperCase()
           .padStart(4, '0');
-        return `${JSON.stringify(character)} (U+${codePoint})`;
+        return JSON.stringify(character) + ' (U+' + codePoint + ')';
       })
       .join(', ');
 
     throw new Error(
-      `${label} must contain printable ASCII only; found ${details}. ` +
+      label + ' must contain printable ASCII only; found ' + details + '. ' +
       'Keep trademark symbols in Linux/web metadata, not Windows installer fields.'
     );
   }
@@ -35,25 +36,21 @@ function assertPrintableAscii(label, value) {
   return value;
 }
 
-function readYamlScalar(config, key, indentation) {
-  const prefix = `${' '.repeat(indentation)}${key}:`;
-  const line = config.split(/\r?\n/).find((entry) => entry.startsWith(prefix));
+function readYamlProperty(document, propertyPath) {
+  let value = document;
 
-  if (!line) {
-    throw new Error(`Missing "${key}" in electron-builder.yml.`);
-  }
-
-  let value = line.slice(prefix.length).trim();
-
-  if (value.startsWith('"') && value.endsWith('"')) {
-    value = JSON.parse(value);
-  } else if (value.startsWith("'") && value.endsWith("'")) {
-    value = value.slice(1, -1).replace(/''/g, "'");
-  } else {
-    const commentIndex = value.indexOf(' #');
-    if (commentIndex !== -1) {
-      value = value.slice(0, commentIndex).trim();
+  for (const property of propertyPath) {
+    if (
+      value === null ||
+      typeof value !== 'object' ||
+      !Object.hasOwn(value, property)
+    ) {
+      throw new Error(
+        'Missing "' + propertyPath.join('.') + '" in electron-builder.yml.'
+      );
     }
+
+    value = value[property];
   }
 
   return value;
@@ -64,8 +61,13 @@ function validateWindowsInstallerMetadata({ description, builderConfig }) {
     throw new TypeError('electron-builder.yml content must be provided.');
   }
 
-  const productName = readYamlScalar(builderConfig, 'productName', 0);
-  const shortcutName = readYamlScalar(builderConfig, 'shortcutName', 2);
+  const document = yaml.load(builderConfig, { filename: 'electron-builder.yml' });
+  if (document === null || typeof document !== 'object' || Array.isArray(document)) {
+    throw new TypeError('electron-builder.yml must contain a YAML mapping.');
+  }
+
+  const productName = readYamlProperty(document, ['productName']);
+  const shortcutName = readYamlProperty(document, ['nsis', 'shortcutName']);
 
   assertPrintableAscii('package.json description (APP_DESCRIPTION)', description);
   assertPrintableAscii('electron-builder.yml productName (PRODUCT_NAME)', productName);
@@ -98,7 +100,7 @@ if (require.main === module) {
   try {
     main();
   } catch (error) {
-    console.error(`Windows installer metadata validation failed: ${error.message}`);
+    console.error('Windows installer metadata validation failed: ' + error.message);
     process.exitCode = 1;
   }
 }
