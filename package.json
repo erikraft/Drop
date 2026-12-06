@@ -41,7 +41,8 @@
         "ws": "^8.21.1"
     },
     "devDependencies": {
-        "electron": "^42.11.16"
+        "electron": "^42.11.16",
+        "js-yaml": "^4.3.2"
     },
     "engines": {
         "node": ">=22.12.0"

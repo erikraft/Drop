@@ -42,6 +42,54 @@ test('NSIS metadata is checked before packaging and rejects Unicode corruption s
   );
 });
 
+test('NSIS YAML parsing handles quoted scalars with comments and decodes Unicode escapes', () => {
+  const commentedConfig = [
+    'productName: "ErikrafT Drop" # trailing product comment',
+    'nsis:',
+    "  shortcutName: 'ErikrafT Drop' # trailing shortcut comment"
+  ].join('\n');
+
+  assert.deepEqual(
+    windowsMetadata.validateWindowsInstallerMetadata({
+      description: 'File Sharing by ErikrafT Drop',
+      builderConfig: commentedConfig
+    }),
+    {
+      description: 'File Sharing by ErikrafT Drop',
+      productName: 'ErikrafT Drop',
+      shortcutName: 'ErikrafT Drop'
+    }
+  );
+
+  const escapedProductNameConfig = [
+    'productName: "ErikrafT Drop\\u2122" # encoded trademark',
+    'nsis:',
+    '  shortcutName: "ErikrafT Drop" # trailing comment'
+  ].join('\n');
+
+  assert.throws(
+    () => windowsMetadata.validateWindowsInstallerMetadata({
+      description: 'File Sharing by ErikrafT Drop',
+      builderConfig: escapedProductNameConfig
+    }),
+    /PRODUCT_NAME.*U\+2122/
+  );
+
+  const escapedShortcutNameConfig = [
+    'productName: "ErikrafT Drop" # trailing comment',
+    'nsis:',
+    '  shortcutName: "ErikrafT Drop\\u2122" # encoded trademark'
+  ].join('\n');
+
+  assert.throws(
+    () => windowsMetadata.validateWindowsInstallerMetadata({
+      description: 'File Sharing by ErikrafT Drop',
+      builderConfig: escapedShortcutNameConfig
+    }),
+    /SHORTCUT_NAME.*U\+2122/
+  );
+});
+
 test('NSIS metadata stays ASCII while the Debian desktop entry keeps its branded name', () => {
   assert.equal(packageJson.description, 'File Sharing by ErikrafT Drop');
   assert.match(builderConfig, /^productName: ErikrafT Drop$/m);
