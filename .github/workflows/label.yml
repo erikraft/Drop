@@ -1,6 +1,11 @@
 # Apply labels from the pull request's checked-in path configuration.
 # Skip fork PRs because repository secrets are not available to pull_request events
 # from forks; this avoids using pull_request_target with untrusted checkout content.
+#
+# Dependabot PRs come from the same repository but run with "Secret source:
+# Dependabot", so repository secrets (BOT_GITHUB_TOKEN) are unavailable and would
+# resolve to an empty string. Fall back to the runner's github.token, which is
+# always provided and is granted pull-requests: write below.
 
 name: Labeler
 on: [pull_request]
@@ -21,5 +26,5 @@ jobs:
       - name: Apply pull request labels
         uses: actions/labeler@ac9175f8a1f3625fd0d4fb234536d26811351594 # v4
         with:
-          repo-token: ${{ secrets.BOT_GITHUB_TOKEN }}
+          repo-token: ${{ secrets.BOT_GITHUB_TOKEN || github.token }}
           configuration-path: .github/labeler.yml
