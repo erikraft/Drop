@@ -20,7 +20,6 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
    <script src="https://cdn.tailwindcss.com"></script>
    <link rel="stylesheet" href="css/style.css">
-   <link rel="stylesheet" href="css/cursor.css">
 
    <!-- Open Graph -->
    <meta property="og:title" content="Privacy Policy | ErikrafT Drop™">
@@ -62,7 +61,6 @@
       <span></span>
    </div>
    <div class="page-grid" aria-hidden="true"></div>
-   <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
    <!-- Skip to Content for Accessibility -->
    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:bg-sky-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:z-[999]">
@@ -527,7 +525,6 @@
 
    <!-- Standard Scripts -->
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
-   <script src="js/cursor.js"></script>
 
    <script>
       // Smooth Scroll Spy for Outline
@@ -576,7 +573,6 @@
          const canvas = document.getElementById('particle-network');
          if (!canvas) return;
 
-         const glow = document.getElementById('cursor-glow');
          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
          if (prefersReducedMotion) return;
 
@@ -686,24 +682,17 @@
          document.addEventListener('mousemove', (event) => {
             mouse.x = event.clientX;
             mouse.y = event.clientY;
-            if (glow) {
-               glow.style.left = `${event.clientX}px`;
-               glow.style.top = `${event.clientY}px`;
-               glow.style.opacity = '0.13';
-            }
          }, { passive: true });
          document.addEventListener('mouseleave', () => {
             mouse.x = -9999;
             mouse.y = -9999;
-            if (glow) {
-               glow.style.opacity = '0';
-            }
          }, { passive: true });
          window.addEventListener('beforeunload', () => {
             window.cancelAnimationFrame(animationFrame);
          });
       })();
    </script>
+    <script src="js/click-sound.js" defer></script>
 </body>
 
 </html>
