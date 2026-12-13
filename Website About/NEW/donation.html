@@ -19,7 +19,6 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
    <script src="https://cdn.tailwindcss.com"></script>
    <link rel="stylesheet" href="css/style.css">
-   <link rel="stylesheet" href="css/cursor.css">
    <!-- SEO / Schema.org -->
    <script type="application/ld+json">
    {
@@ -45,7 +44,6 @@
       <span></span>
    </div>
    <div class="page-grid" aria-hidden="true"></div>
-   <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
    <!-- Header/Navigation -->
    <header class="bg-[#0f172a]/95 backdrop-blur-xl border-b border-white/5 sticky top-0 z-[100] header-container">
@@ -354,12 +352,11 @@
    </footer>
 
    <!-- Custom Cursor Glow Logic -->
-   <script src="js/cursor.js"></script>
 
    <!-- Standard Scripts -->
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
    <!-- QRCode Library -->
-   <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+   <script src="vendor/qr-code-styling.js" defer></script>
 
    <!-- PIX & Bitcoin Logic integration -->
    <script>
@@ -724,6 +721,7 @@
            }
        });
    </script>
+    <script src="js/click-sound.js" defer></script>
 </body>
 
 </html>
