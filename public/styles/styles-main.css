@@ -2512,3 +2512,66 @@ html[data-erikraft-client-type="onion"] body .badge-tor-network {
     background-color: #59316B;
     background-image: linear-gradient(135deg, #7D4698 0%, #59316B 100%);
 }
+
+
+/* Minimal contrast hotfix: keep the existing brand backgrounds and adjust text only. */
+body:not(.dark-theme) .btn:not(.btn-primary) {
+    color: #000;
+}
+
+.btn-primary {
+    color: #000;
+}
+
+body.dark-theme .btn:not(.btn-primary):not([disabled]):hover,
+body.dark-theme .btn:not(.btn-primary):focus {
+    color: #fff;
+}
+
+/* Default blue, teal and amber room badges need dark text for WCAG AA. */
+.badge-room-ip,
+.badge-room-lan,
+.badge-room-secret,
+.badge-room-public-id,
+.badge-tor-network {
+    color: #000;
+}
+
+/* Preserve readable light text on the existing purple/blue client palettes. */
+html[data-erikraft-client-type="discord-bot"] body .badge-room-ip,
+html[data-erikraft-client-type="discord-bot"] body .badge-room-lan,
+html[data-erikraft-client-type="discord-bot"] body .badge-room-secret,
+html[data-erikraft-client-type="discord-bot"] body .badge-room-public-id,
+html[data-erikraft-client-type="discord-bot"] body .badge-tor-network,
+html[data-erikraft-client-type="discord-activity"] body .badge-room-ip,
+html[data-erikraft-client-type="discord-activity"] body .badge-room-lan,
+html[data-erikraft-client-type="discord-activity"] body .badge-room-secret,
+html[data-erikraft-client-type="discord-activity"] body .badge-room-public-id,
+html[data-erikraft-client-type="discord-activity"] body .badge-tor-network,
+html[data-erikraft-client-type="open-vsx-registry-extension"] body .badge-room-ip,
+html[data-erikraft-client-type="open-vsx-registry-extension"] body .badge-room-lan,
+html[data-erikraft-client-type="open-vsx-registry-extension"] body .badge-room-secret,
+html[data-erikraft-client-type="open-vsx-registry-extension"] body .badge-room-public-id,
+html[data-erikraft-client-type="open-vsx-registry-extension"] body .badge-tor-network,
+html[data-erikraft-client-type="onion"] body .badge-room-ip,
+html[data-erikraft-client-type="onion"] body .badge-room-lan,
+html[data-erikraft-client-type="onion"] body .badge-room-secret,
+html[data-erikraft-client-type="onion"] body .badge-room-public-id,
+html[data-erikraft-client-type="onion"] body .badge-tor-network {
+    color: #fff;
+}
+
+/* VS Code blue remains readable with dark text at AA contrast. */
+html[data-erikraft-client-type="vs-code-extension"] body .badge-room-ip,
+html[data-erikraft-client-type="vs-code-extension"] body .badge-room-lan,
+html[data-erikraft-client-type="vs-code-extension"] body .badge-room-secret,
+html[data-erikraft-client-type="vs-code-extension"] body .badge-room-public-id,
+html[data-erikraft-client-type="vs-code-extension"] body .badge-tor-network {
+    color: #000;
+}
+
+/* Black text is preferred on blue CTAs; the two dark purple palettes use white. */
+html[data-erikraft-client-type="open-vsx-registry-extension"] body .btn-primary,
+html[data-erikraft-client-type="onion"] body .btn-primary {
+    color: #fff;
+}
