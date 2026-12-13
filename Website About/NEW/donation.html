@@ -19,7 +19,6 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
    <script src="https://cdn.tailwindcss.com"></script>
    <link rel="stylesheet" href="css/style.css">
-   <link rel="stylesheet" href="css/cursor.css">
    <!-- SEO / Schema.org -->
    <script type="application/ld+json">
    {
@@ -45,7 +44,6 @@
       <span></span>
    </div>
    <div class="page-grid" aria-hidden="true"></div>
-   <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
    <!-- Header/Navigation -->
    <header class="bg-[#0f172a]/95 backdrop-blur-xl border-b border-white/5 sticky top-0 z-[100] header-container">
@@ -354,12 +352,11 @@
    </footer>
 
    <!-- Custom Cursor Glow Logic -->
-   <script src="js/cursor.js"></script>
 
    <!-- Standard Scripts -->
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
    <!-- QRCode Library -->
-   <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+   <script src="vendor/qr-code-styling.js" defer></script>
 
    <!-- PIX & Bitcoin Logic integration -->
    <script>
@@ -414,15 +411,91 @@
          return crc.toString(16).toUpperCase().padStart(4, "0");
       }
 
-      function getResponsiveSize() {
-         const width = window.innerWidth;
-         if (width >= 992) {
-            return 280;
-         } else if (width >= 576) {
-            return 240;
-         } else {
-            return 200;
+      function getResponsiveSize(container) {
+         const viewportWidth = window.innerWidth || document.documentElement.clientWidth || 320;
+         const sizingContainer = container?.closest?.(".pix-qr-wrapper") || container?.parentElement;
+         const wrapperWidth = sizingContainer?.getBoundingClientRect?.().width || viewportWidth;
+         return Math.round(Math.max(140, Math.min(280, Math.min(wrapperWidth, viewportWidth) - 48)));
+      }
+
+      function renderPixQRCode(container, payload) {
+         if (!container) throw new Error("PIX QR container not found.");
+         if (typeof window.QRCodeStyling !== "function") throw new Error("QR code library unavailable.");
+
+         const size = getResponsiveSize(container);
+         container.replaceChildren();
+         Object.assign(container.style, {
+            display: "grid",
+            placeItems: "center",
+            width: `${size}px`,
+            height: `${size}px`,
+            minWidth: "0",
+            maxWidth: "100%",
+            overflow: "visible",
+            lineHeight: "0"
+         });
+
+         const qr = new window.QRCodeStyling({
+            width: size,
+            height: size,
+            type: "svg",
+            data: payload,
+            margin: 8,
+            image: "images/pix-logo.svg",
+            dotsOptions: { color: "#000000", type: "square" },
+            backgroundOptions: { color: "#ffffff" },
+            cornersSquareOptions: { type: "square", color: "#000000" },
+            cornersDotOptions: { type: "square", color: "#000000" },
+            qrOptions: { errorCorrectionLevel: "H" },
+            imageOptions: {
+               crossOrigin: "anonymous",
+               hideBackgroundDots: true,
+               imageSize: 0.3,
+               margin: 4
+            }
+         });
+         qr.append(container);
+
+         const svg = container.querySelector("svg");
+         if (svg) {
+            svg.setAttribute("width", String(size));
+            svg.setAttribute("height", String(size));
+            svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+            Object.assign(svg.style, {
+               display: "block",
+               width: `${size}px`,
+               height: `${size}px`,
+               maxWidth: "100%",
+               maxHeight: "100%",
+               margin: "0 auto",
+               padding: "0",
+               overflow: "visible"
+            });
          }
+         return qr;
+      }
+
+      let pixResizeObserver = null;
+      let activePixPayload = "";
+      function observePixResize(container) {
+         if (typeof ResizeObserver !== "function" || !container) return;
+         const target = container.closest?.(".pix-qr-wrapper") || container.parentElement || container;
+         let lastSize = getResponsiveSize(container);
+         pixResizeObserver?.disconnect();
+         pixResizeObserver = new ResizeObserver(() => {
+            const nextSize = getResponsiveSize(container);
+            if (!container.isConnected || nextSize === lastSize) return;
+            lastSize = nextSize;
+            requestAnimationFrame(() => {
+               if (!container.isConnected || !activePixPayload) return;
+               try {
+                  qrCodeInstance = renderPixQRCode(container, activePixPayload);
+               } catch (error) {
+                  console.error("[PIX] Failed to resize QR code:", error);
+               }
+            });
+         });
+         pixResizeObserver.observe(target);
       }
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -473,49 +546,18 @@
             const formattedValue = finalValue.toFixed(2);
             const pixPayload = generatePixPayload("11925416678", formattedValue, "ERIK RODRIGUES BALISA", "PERUIBE");
 
-            // Clear previous QR Code elements
-            qrcodeContainer.innerHTML = "";
-            qrCodeInstance = null;
-
-            // Generate Premium styled QR Code using qr-code-styling
+            // Render PIX only in its own host; Bitcoin QR hosts remain unchanged.
             try {
-               const qrSize = getResponsiveSize();
-
-               qrCodeInstance = new QRCodeStyling({
-                  width: qrSize,
-                  height: qrSize,
-                  type: "svg",
-                  data: pixPayload,
-                  margin: 10,
-                  image: "images/pix-logo.svg", // Logo path matching instructions
-                  dotsOptions: {
-                     color: "#000000",
-                     type: "rounded"
-                  },
-                  backgroundOptions: {
-                     color: "#ffffff"
-                  },
-                  cornersSquareOptions: {
-                     type: "extra-rounded",
-                     color: "#000000"
-                  },
-                  cornersDotOptions: {
-                     type: "dot",
-                     color: "#000000"
-                  },
-                  imageOptions: {
-                     crossOrigin: "anonymous",
-                     hideBackgroundDots: true,
-                     imageSize: 0.35,
-                     margin: 4
-                  }
-               });
-
-               qrCodeInstance.append(qrcodeContainer);
-
+               activePixPayload = pixPayload;
+               qrCodeInstance = renderPixQRCode(qrcodeContainer, pixPayload);
+               observePixResize(qrcodeContainer);
             } catch (err) {
-               console.error("Error generating QR Code:", err);
-               qrcodeContainer.innerHTML = "<p style='color: #ff4c4c; font-family: monospace;'>Error generating QR Code</p>";
+               console.error("Error generating PIX QR Code:", err);
+               qrcodeContainer.replaceChildren();
+               const errorMessage = document.createElement("p");
+               errorMessage.textContent = "Error generating PIX QR Code";
+               errorMessage.style.cssText = "color:#ff4c4c;font-family:monospace;text-align:center;margin:0;";
+               qrcodeContainer.appendChild(errorMessage);
             }
 
             // Update input element with payload string
@@ -724,6 +766,7 @@
            }
        });
    </script>
+    <script src="js/click-sound.js" defer></script>
 </body>
 
 </html>
