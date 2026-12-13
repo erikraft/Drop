@@ -2537,6 +2537,9 @@ body.dark-theme .btn:not(.btn-primary):focus {
     color: #000;
 }
 
+/* Tor badges use the existing purple background; white provides AA contrast. */
+body .badge-tor-network { color: #fff; }
+
 /* Preserve readable light text on the existing purple/blue client palettes. */
 html[data-erikraft-client-type="discord-bot"] body .badge-room-ip,
 html[data-erikraft-client-type="discord-bot"] body .badge-room-lan,
